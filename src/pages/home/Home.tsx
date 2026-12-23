@@ -1,4 +1,5 @@
 import { FC, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Hero, Blogs,
   OurImpact,
@@ -89,8 +90,30 @@ const Home: FC = () => {
           >
             View Speaker Lineup
           </Button>
+          <Link
+            to="/wrapped"
+            className="inline-flex h-12 items-center rounded-lg bg-green-400 px-8 font-poppins text-[15px] font-semibold text-blue-900 transition-colors hover:bg-green-300"
+          >
+            See our 2026 Wrapped
+          </Link>
         </div>
       </Hero>
+      <section className="px-5 pt-10 md:pt-16">
+        <div className="mx-auto flex max-w-320 flex-col items-center justify-between gap-5 rounded-xl bg-blue-900 px-6 py-8 text-center text-white md:flex-row md:px-10 md:text-left">
+          <div>
+            <h2 className="font-neue-machina text-2xl font-extrabold uppercase md:text-4xl">
+              Evolv Africa Wrapped 2026
+            </h2>
+            <p className="mt-2 font-poppins text-base md:text-lg">One community, one big year. See what we did together.</p>
+          </div>
+          <Link
+            to="/wrapped"
+            className="inline-flex h-12 shrink-0 items-center rounded-lg bg-green-400 px-8 font-poppins text-[15px] font-semibold text-blue-900 transition-colors hover:bg-green-300"
+          >
+            See our Wrapped
+          </Link>
+        </div>
+      </section>
       <section className="px-5 pt-10 md:pt-16">
         <div className="mx-auto flex max-w-320 flex-col items-center justify-between gap-4 rounded-xl bg-blue-200 px-6 py-6 text-center md:flex-row md:px-10 md:text-left">
           <p className="font-poppins text-base leading-6 md:text-lg">

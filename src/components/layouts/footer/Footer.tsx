@@ -21,6 +21,7 @@ const companyLinks: FooterLink[] = [
   { label: "Partnerships", href: "#partnerships" },
   { label: "About us", href: "/about-us" },
   { label: "Blogs", href: "/blogs" },
+  { label: "Wrapped 2026", href: "/wrapped" },
 ];
 
 const helpLinks: FooterLink[] = [

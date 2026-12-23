@@ -262,3 +262,9 @@ input[button] {
 @media (prefers-reduced-motion: reduce) {
   .glitter-sweep, .glitter-star { animation: none; }
 }
+
+@keyframes wrapped-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
