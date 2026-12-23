@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type FC, type PointerEvent } from "react";
 import { MotionConfig, useReducedMotion } from "motion/react";
-import { FaChevronLeft, FaChevronRight, FaPause, FaPlay, FaXmark } from "react-icons/fa6";
+import { FaChevronLeft, FaChevronRight, FaPause, FaPlay, FaVolumeHigh, FaVolumeXmark, FaXmark } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import summitPhoto from "@/assets/images/evolv_25.webp";
 import { WrappedSlides, type WrappedTheme } from "@/constants";
+import { useWrappedSound } from "./useWrappedSound";
 import { WrappedPhoto, WrappedRibbon, WrappedSlide } from "./WrappedSlide";
 
 const THEMES: Record<WrappedTheme, string> = {
@@ -35,6 +36,7 @@ export const WrappedStory: FC = () => {
 
   const slide = WrappedSlides[index];
   const isLast = index === LAST;
+  const { isSoundOn, toggleSound } = useWrappedSound(!isHidden && (!isPaused || isLast));
 
   const go = useCallback((direction: 1 | -1) => {
     setIndex((current) => Math.min(LAST, Math.max(0, current + direction)));
@@ -123,6 +125,18 @@ export const WrappedStory: FC = () => {
             <div className="flex items-center justify-between py-2">
               <p className="text-sm font-semibold">Evolv Africa Wrapped 2026</p>
               <div className="pointer-events-auto -mr-2 flex">
+                <button
+                  type="button"
+                  className={ICON_BUTTON}
+                  aria-label={isSoundOn ? "Turn sound off" : "Turn sound on"}
+                  onClick={toggleSound}
+                >
+                  {isSoundOn ? (
+                    <FaVolumeHigh size={18} aria-hidden="true" />
+                  ) : (
+                    <FaVolumeXmark size={18} aria-hidden="true" />
+                  )}
+                </button>
                 {!isLast && !reduceMotion && (
                   <button
                     type="button"
